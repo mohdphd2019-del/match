@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard · لوحة التحكم — Care Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--t50:#E1F5EE;--t100:#9FE1CB;--t400:#1D9E75;--t600:#0F6E56;--t800:#085041;--t900:#062E22;--g50:#F1EFE8;--g100:#D3D1C7;--g400:#888780;--g600:#5F5E5A;--w:#fff;--bl:#1a1a1a;--fh:'Montserrat',sans-serif;--fb:'Tajawal','Segoe UI',Arial,sans-serif;--rmd:10px;--rlg:16px}
+body{font-family:var(--fb);background:var(--g50);min-height:100vh;color:var(--bl);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--fh);font-weight:800}
+p{color:var(--g600)}
+
+/* NAV */
+.nav{background:var(--t900);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo span{font-size:15px;font-weight:800;color:#9FE1CB;font-family:var(--fh)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:6px 14px 6px 8px;cursor:pointer}
+.user-av{width:30px;height:30px;border-radius:50%;background:var(--t400);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:var(--fh)}
+.user-name{font-size:13px;color:var(--t100);font-weight:500}
+.btn-logout{background:transparent;border:0.5px solid rgba(255,255,255,.25);color:var(--t100);padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;font-family:var(--fb);transition:all .15s}
+.btn-logout:hover{background:rgba(255,255,255,.1)}
+
+/* LAYOUT */
+.page{max-width:1060px;margin:0 auto;padding:32px 24px}
+
+/* WELCOME BANNER */
+.welcome{background:linear-gradient(135deg,var(--t800),var(--t600));border-radius:var(--rlg);padding:28px 32px;margin-bottom:28px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.welcome h1{font-size:22px;margin-bottom:4px;color:#fff}
+.welcome p{font-size:14px;opacity:.85;color:var(--t100)}
+.welcome-av{width:64px;height:64px;border-radius:50%;background:var(--t400);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;font-family:var(--fh);flex-shrink:0}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rlg);padding:20px;text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--t400);font-family:var(--fh);line-height:1}
+.stat-lbl{font-size:12px;color:var(--g400);margin-top:4px}
+
+/* GRID */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* CARDS */
+.panel{background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rlg);padding:24px}
+.panel-title{font-size:15px;font-weight:800;color:var(--t800);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.panel-title .icon{width:28px;height:28px;border-radius:8px;background:var(--t50);display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* PROFILE ITEMS */
+.profile-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--g50);font-size:13px}
+.profile-item:last-child{border:none}
+.profile-item .key{color:var(--g400);font-weight:500}
+.profile-item .val{color:var(--bl);font-weight:700;text-align:right}
+.badge-role{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-pro{background:var(--t50);color:var(--t600)}
+.badge-emp{background:var(--b50,#E6F1FB);color:#185FA5}
+
+/* JOB MATCHES */
+.job-card{border:0.5px solid var(--g100);border-radius:var(--rmd);padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;transition:box-shadow .15s}
+.job-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.job-card:last-child{margin-bottom:0}
+.job-av{width:38px;height:38px;border-radius:10px;background:var(--t50);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.job-title{font-size:13px;font-weight:700;color:var(--bl)}
+.job-hosp{font-size:11px;color:var(--g400);margin-top:2px}
+.job-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.job-tag{font-size:10px;padding:2px 8px;border-radius:8px;background:var(--t50);color:var(--t600);font-weight:600}
+.match-pct{margin-left:auto;font-size:12px;font-weight:800;color:var(--t400);white-space:nowrap;font-family:var(--fh)}
+
+/* INTERVIEW REQUESTS */
+.req-card{border-left:3px solid var(--t400);background:var(--t50);border-radius:0 var(--rmd) var(--rmd) 0;padding:12px 14px;margin-bottom:10px}
+.req-card:last-child{margin-bottom:0}
+.req-hosp{font-size:13px;font-weight:700;color:var(--t800)}
+.req-role{font-size:11px;color:var(--g400);margin-top:2px}
+.req-time{font-size:10px;color:var(--t400);margin-top:5px;font-weight:600}
+.req-actions{display:flex;gap:8px;margin-top:8px}
+.btn-accept{padding:5px 14px;border-radius:20px;background:var(--t400);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fb)}
+.btn-decline{padding:5px 14px;border-radius:20px;background:transparent;color:var(--g400);border:0.5px solid var(--g100);font-size:12px;cursor:pointer;font-family:var(--fb)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:32px;color:var(--g400);font-size:13px}
+.empty .emoji{font-size:32px;margin-bottom:8px}
+
+/* BTN */
+.btn-edit{padding:7px 16px;border-radius:var(--rmd);background:var(--t400);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fb);margin-top:12px;transition:background .15s}
+.btn-edit:hover{background:var(--t600)}
+
+[dir=rtl] .nav{flex-direction:row-reverse}
+[dir=rtl] .welcome{flex-direction:row-reverse}
+[dir=rtl] .profile-item{flex-direction:row-reverse}
+[dir=rtl] .profile-item .val{text-align:left}
+[dir=rtl] .req-card{border-left:none;border-right:3px solid var(--t400);border-radius:var(--rmd) 0 0 var(--rmd)}
+[dir=rtl] .match-pct{margin-left:0;margin-right:auto}
+
+@media(max-width:768px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="/index.html">
+    <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="160" r="136" fill="#0F6E56"/>
+      <g transform="translate(160,160)">
+        <path d="M-20 -60 A68 68 0 1 0 -20 60 L-20 42 A50 50 0 1 1 -20 -42 Z" fill="#fff"/>
+        <rect x="28" y="-62" width="44" height="124" fill="#0F6E56"/>
+        <polygon points="28,-62 72,-62 56,-28 28,-28" fill="#0F6E56"/>
+        <polygon points="28,62 72,62 56,28 28,28" fill="#0F6E56"/>
+        <rect x="44" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <rect x="108" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <polygon points="44,-60 62,-60 88,8 70,8" fill="#fff"/>
+        <polygon points="126,-60 108,-60 82,8 100,8" fill="#fff"/>
+        <path d="M-88 -84 C-88 -130 34 -136 34 -96" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-88 -84 C-88 -52 -104 -20 -104 16 C-104 60 -72 96 -30 106 C-8 112 22 106 38 88" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="46" cy="96" r="16" fill="#9FE1CB"/><circle cx="46" cy="96" r="9" fill="#0F6E56"/>
+      </g>
+    </svg>
+    <span>CARE MATCH</span>
+  </a>
+  <div class="nav-right">
+    <div class="user-chip">
+      <div class="user-av" id="nav-av">??</div>
+      <span class="user-name" id="nav-nm">Loading...</span>
+    </div>
+    <button class="btn-logout" onclick="CM.Auth.logout()" id="logout-btn">Sign Out · خروج</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page" id="page-content" style="display:none">
+
+  <!-- WELCOME -->
+  <div class="welcome">
+    <div>
+      <h1 id="welcome-title">Good morning!</h1>
+      <p id="welcome-sub">Here's your Care Match overview for today.</p>
+    </div>
+    <div class="welcome-av" id="welcome-av">?</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="stats-row">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- DASH GRID -->
+  <div class="dash-grid">
+
+    <!-- Profile panel -->
+    <div class="panel">
+      <div class="panel-title"><div class="icon">👤</div><span id="profile-title">My Profile</span></div>
+      <div id="profile-items"></div>
+      <button class="btn-edit" onclick="window.location.href='/pages/login.html'" id="edit-btn">Edit Profile</button>
+    </div>
+
+    <!-- Matches / Requests panel -->
+    <div class="panel">
+      <div class="panel-title"><div class="icon">⚡</div><span id="matches-title">AI Matches</span></div>
+      <div id="matches-content"></div>
+    </div>
+
+    <!-- Interview requests -->
+    <div class="panel">
+      <div class="panel-title"><div class="icon">📅</div><span id="requests-title">Interview Requests</span></div>
+      <div id="requests-content"></div>
+    </div>
+
+    <!-- AI Tools -->
+    <div class="panel">
+      <div class="panel-title"><div class="icon">🤖</div><span id="ai-title">AI Tools</span></div>
+      <div id="ai-content"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/assets/auth.js"></script>
+<script>
+// Guard
+if(!CM.DB.isLoggedIn()){window.location.href='/pages/login.html';}
+
+const user = CM.DB.currentUser();
+if(!user){CM.Auth.logout();}
+
+// Fill nav
+document.getElementById('nav-av').textContent = user.avatar;
+document.getElementById('nav-nm').textContent = user.name;
+document.getElementById('welcome-av').textContent = user.avatar;
+
+// Welcome
+const hour = new Date().getHours();
+const greet = hour<12?'Good morning':'hour<17?Good afternoon':'Good evening';
+document.getElementById('welcome-title').textContent = (hour<12?'Good morning · صباح الخير':hour<17?'Good afternoon · مساء الخير':'Good evening · مساء النور') + ', ' + user.name.split(' ')[0] + '!';
+
+const isPro = user.role === 'professional';
+
+// Stats
+const statsEl = document.getElementById('stats-row');
+if(isPro){
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">Interview Requests · طلبات مقابلة</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-lbl">Profile Views · مشاهدات الملف</div></div>
+    <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl">AI Matches · توافقات ذكية</div></div>
+    <div class="stat-card"><div class="stat-num">94%</div><div class="stat-lbl">Profile Complete · اكتمال الملف</div></div>`;
+} else {
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="stat-num">24</div><div class="stat-lbl">Candidates Found · مرشحون</div></div>
+    <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">Interviews Sent · مقابلات أُرسلت</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">Accepted · قبلوا</div></div>
+    <div class="stat-card"><div class="stat-num">20</div><div class="stat-lbl">Days Avg. Hire · أيام التوظيف</div></div>`;
+}
+
+// Profile items
+const profileEl = document.getElementById('profile-items');
+const items = [
+  ['Name · الاسم', user.name],
+  ['Email · البريد', user.email],
+  ['Role · الدور', `<span class="badge-role ${isPro?'badge-pro':'badge-emp'}">${isPro?'🩺 Professional':'🏥 Employer'}</span>`],
+  ['City · المدينة', user.city || '—'],
+  isPro ? ['Specialty · التخصص', user.specialty || '—'] : ['Hospital · المستشفى', user.hospital || '—'],
+  isPro ? ['SCHS · الترخيص', user.schs || '—'] : null,
+  ['Member since', new Date(user.createdAt).toLocaleDateString('en-SA')],
+].filter(Boolean);
+
+profileEl.innerHTML = items.map(([k,v])=>`
+  <div class="profile-item">
+    <span class="key">${k}</span>
+    <span class="val">${v}</span>
+  </div>`).join('');
+
+// Matches
+const matchesEl = document.getElementById('matches-content');
+if(isPro){
+  const jobs = [
+    {icon:'🏥',title:'ICU Nurse — Senior Level',hosp:'King Abdulaziz Medical City · الرياض',tags:['ICU','Full-time','SAR 18K'],pct:'96%'},
+    {icon:'🏨',title:'Critical Care Specialist',hosp:'Johns Hopkins Aramco Healthcare · الظهران',tags:['Critical Care','On-site','SAR 22K'],pct:'91%'},
+    {icon:'🏦',title:'ICU Charge Nurse',hosp:'Saudi German Hospital · جدة',tags:['ICU','Night Shift','SAR 16K'],pct:'87%'},
+  ];
+  matchesEl.innerHTML = jobs.map(j=>`
+    <div class="job-card">
+      <div class="job-av">${j.icon}</div>
+      <div style="flex:1">
+        <div class="job-title">${j.title}</div>
+        <div class="job-hosp">${j.hosp}</div>
+        <div class="job-tags">${j.tags.map(t=>`<span class="job-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="match-pct">${j.pct}</div>
+    </div>`).join('');
+} else {
+  const candidates = [
+    {av:'د.ن',title:'د. نورة الراشدي',spec:'ICU Nurse · 8 yrs exp',tags:['SCHS ✓','Riyadh'],pct:'96%'},
+    {av:'AK',title:'Ahmed Khalid',spec:'Emergency RN · 5 yrs exp',tags:['SCHS ✓','Jeddah'],pct:'89%'},
+    {av:'SM',title:'Sara Mohammed',spec:'Pediatric Nurse · 6 yrs exp',tags:['SCHS ✓','Dammam'],pct:'84%'},
+  ];
+  matchesEl.innerHTML = candidates.map(c=>`
+    <div class="job-card">
+      <div class="job-av" style="background:var(--t400);color:#fff;font-size:13px;font-weight:800">${c.av}</div>
+      <div style="flex:1">
+        <div class="job-title">${c.title}</div>
+        <div class="job-hosp">${c.spec}</div>
+        <div class="job-tags">${c.tags.map(t=>`<span class="job-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="match-pct">${c.pct}</div>
+    </div>`).join('');
+}
+
+// Interview requests
+const reqEl = document.getElementById('requests-content');
+if(isPro){
+  reqEl.innerHTML = `
+    <div class="req-card">
+      <div class="req-hosp">King Faisal Specialist Hospital</div>
+      <div class="req-role">ICU Senior Nurse — Riyadh · الرياض</div>
+      <div class="req-time">⏰ Received 2 hours ago · منذ ساعتين</div>
+      <div class="req-actions">
+        <button class="btn-accept" onclick="this.textContent='✓ Accepted';this.style.background='#085041'">Accept</button>
+        <button class="btn-decline">Decline</button>
+      </div>
+    </div>
+    <div class="req-card">
+      <div class="req-hosp">Saudi German Hospital</div>
+      <div class="req-role">Critical Care Nurse — Jeddah · جدة</div>
+      <div class="req-time">⏰ Received yesterday · أمس</div>
+      <div class="req-actions">
+        <button class="btn-accept" onclick="this.textContent='✓ Accepted';this.style.background='#085041'">Accept</button>
+        <button class="btn-decline">Decline</button>
+      </div>
+    </div>`;
+} else {
+  reqEl.innerHTML = `
+    <div class="req-card">
+      <div class="req-hosp">د. نورة الراشدي — ICU RN</div>
+      <div class="req-role">Wajd AI completed interview · اكتملت المقابلة</div>
+      <div class="req-time">📊 Score: 94/100 — Highly Recommended</div>
+      <div class="req-actions">
+        <button class="btn-accept" onclick="alert('Opening candidate report...')">View Report</button>
+        <button class="btn-decline">Skip</button>
+      </div>
+    </div>`;
+}
+
+// AI Tools
+const aiEl = document.getElementById('ai-content');
+if(isPro){
+  aiEl.innerHTML = `
+    <div class="job-card" style="cursor:pointer" onclick="alert('🌿 Nour AI — Coming soon! Practice interviews, build your CV, and get career coaching.')">
+      <div class="job-av">🌿</div>
+      <div><div class="job-title">Nour — Career AI Agent</div><div class="job-hosp">Interview prep · CV builder · Career coaching</div><div class="job-tags"><span class="job-tag">Try Now</span></div></div>
+    </div>
+    <div class="job-card" style="cursor:pointer" onclick="alert('📚 CME Library — Continuing Medical Education coming soon!')">
+      <div class="job-av">📚</div>
+      <div><div class="job-title">Free CME Library</div><div class="job-hosp">SCHS accredited courses · موارد التعليم الطبي المستمر</div><div class="job-tags"><span class="job-tag">Browse Courses</span></div></div>
+    </div>`;
+} else {
+  aiEl.innerHTML = `
+    <div class="job-card" style="cursor:pointer" onclick="alert('🔍 Wajd AI — Coming soon! Post a job and let Wajd screen candidates automatically.')">
+      <div class="job-av">🔍</div>
+      <div><div class="job-title">Wajd — Recruiter AI Agent</div><div class="job-hosp">Auto-screen candidates 24/7 · فرز المرشحين تلقائياً</div><div class="job-tags"><span class="job-tag">Post a Job</span></div></div>
+    </div>
+    <div class="job-card" style="cursor:pointer" onclick="alert('📊 Analytics — Coming soon!')">
+      <div class="job-av">📊</div>
+      <div><div class="job-title">Hiring Analytics</div><div class="job-hosp">Track time-to-hire, retention rates · تحليلات التوظيف</div><div class="job-tags"><span class="job-tag">View Reports</span></div></div>
+    </div>`;
+}
+
+document.getElementById('page-content').style.display = 'block';
+</script>
+</body>
+</html>

@@ -255,8 +255,15 @@ p{color:var(--g600)} a{text-decoration:none}
       <li><a href="#ksa" data-i18n="na">About</a></li>
     </ul>
     <div class="nav-ctas">
-      <button class="btn btn-g" data-i18n="nl">Sign In</button>
-      <button class="btn btn-p" data-i18n="ns">Get Started</button>
+      <button class="btn btn-g" data-i18n="nl" onclick="location.href='/pages/login.html'">Sign In</button>
+      <button class="btn btn-p" data-i18n="ns" onclick="location.href='/pages/register.html'">Get Started</button>
+    </div>
+    <div id="nav-user" style="display:none;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;background:#E1F5EE;border-radius:20px;padding:5px 14px 5px 8px;cursor:pointer" onclick="location.href='/pages/dashboard.html'">
+        <div id="nav-avatar" style="width:28px;height:28px;border-radius:50%;background:#1D9E75;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:Montserrat,sans-serif">?</div>
+        <span id="nav-name" style="font-size:13px;font-weight:700;color:#0F6E56;font-family:Tajawal,sans-serif">User</span>
+      </div>
+      <button onclick="CM.Auth.logout()" style="padding:5px 14px;border-radius:20px;border:0.5px solid #9FE1CB;background:transparent;font-size:12px;cursor:pointer;color:#0F6E56;font-family:Tajawal,sans-serif">Sign Out</button>
     </div>
   </div></div>
 </nav>
@@ -300,8 +307,8 @@ p{color:var(--g600)} a{text-decoration:none}
       <h1 data-i18n="ht">Your Healthcare Career<br>Starts <span class="accent">Here.</span></h1>
       <p class="lead" data-i18n="hd">The AI-powered marketplace connecting healthcare professionals with top hospitals across Saudi Arabia and the Arab world. Let employers come to you.</p>
       <div class="hctas">
-        <button class="btn btn-p btn-lg" data-i18n="cp">I'm a Healthcare Professional</button>
-        <button class="btn btn-o btn-lg" data-i18n="ce">I'm an Employer</button>
+        <button class="btn btn-p btn-lg" data-i18n="cp" onclick="location.href='/pages/register.html'">I'm a Healthcare Professional</button>
+        <button class="btn btn-o btn-lg" data-i18n="ce" onclick="location.href='/pages/register.html'">I'm an Employer</button>
       </div>
     </div>
     <div class="hv fade-up" style="transition-delay:.15s">
@@ -436,8 +443,8 @@ p{color:var(--g600)} a{text-decoration:none}
     <h2 data-i18n="ctaTitle">Ready to transform your healthcare hiring?</h2>
     <p data-i18n="ctaDesc">Join 500+ hospitals and 50,000+ healthcare professionals on Care Match.</p>
     <div class="cta-btns">
-      <button class="btn btn-white btn-lg" data-i18n="cp">I'm a Healthcare Professional</button>
-      <button class="btn btn-ghost-white btn-lg" data-i18n="ce">I'm an Employer</button>
+      <button class="btn btn-white btn-lg" data-i18n="cp" onclick="location.href='/pages/register.html'">I'm a Healthcare Professional</button>
+      <button class="btn btn-ghost-white btn-lg" data-i18n="ce" onclick="location.href='/pages/register.html'">I'm an Employer</button>
     </div>
   </div>
 </section>
@@ -506,6 +513,7 @@ p{color:var(--g600)} a{text-decoration:none}
   </div>
 </footer>
 
+<script src="assets/auth.js"></script>
 <script src="assets/main.js"></script>
 <script>
 const T={
@@ -593,6 +601,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 });
 
 setL('en');
+if(window.CM) CM.UI.updateNavAuth();
 </script>
 </body>
 </html>
