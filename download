@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Profile · ملفي الشخصي — Care Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --t50:#E1F5EE;--t100:#9FE1CB;--t400:#1D9E75;--t600:#0F6E56;--t800:#085041;--t900:#062E22;
+  --g50:#F7F6F3;--g100:#E8E6DF;--g200:#D3D1C7;--g400:#888780;--g600:#5F5E5A;
+  --red:#E24B4A;--amber:#F59E0B;--blue:#3B82F6;
+  --w:#fff;--bl:#18181B;
+  --fh:'Montserrat',sans-serif;--fb:'Tajawal','Segoe UI',Arial,sans-serif;
+  --rmd:10px;--rlg:16px;--rxl:20px;--rfull:9999px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06);
+  --shadow-md:0 4px 16px rgba(0,0,0,.09);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--g50);color:var(--bl);min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--fh);font-weight:700;line-height:1.25}
+p{color:var(--g600);line-height:1.7}
+a{text-decoration:none}
+
+/* ══ NAV ══ */
+.nav{background:var(--t900);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:200}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:30px;height:30px}
+.nav-logo span{font-size:15px;font-weight:800;color:#9FE1CB;font-family:var(--fh)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:var(--rfull);padding:5px 14px 5px 8px}
+.nav-av{width:28px;height:28px;border-radius:50%;background:var(--t400);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:var(--fh);overflow:hidden}
+.nav-av img{width:100%;height:100%;object-fit:cover}
+.nav-nm{font-size:13px;color:var(--t100);font-weight:500}
+.nav-btn{background:transparent;border:0.5px solid rgba(159,225,203,.3);color:var(--t100);padding:5px 13px;border-radius:var(--rfull);font-size:12px;cursor:pointer;font-family:var(--fb);transition:all .15s}
+.nav-btn:hover{background:rgba(255,255,255,.1)}
+
+/* ══ PAGE LAYOUT ══ */
+.page{max-width:1000px;margin:0 auto;padding:32px 24px 64px}
+.page-header{margin-bottom:28px}
+.page-header h1{font-size:24px;color:var(--t800);margin-bottom:4px}
+.page-header p{font-size:14px}
+.breadcrumb{font-size:12px;color:var(--g400);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--t400)}
+.breadcrumb span{opacity:.5}
+
+/* ══ PROGRESS BAR ══ */
+.progress-wrap{background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rlg);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-sm)}
+.progress-label{font-size:12px;font-weight:700;color:var(--t600);white-space:nowrap;font-family:var(--fh)}
+.progress-bar{flex:1;height:6px;background:var(--g100);border-radius:var(--rfull);overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--t400),var(--t600));border-radius:var(--rfull);transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.progress-pct{font-size:13px;font-weight:800;color:var(--t400);font-family:var(--fh);min-width:36px;text-align:right}
+
+/* ══ GRID ══ */
+.grid{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+
+/* ══ AVATAR CARD ══ */
+.avatar-card{background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rxl);padding:28px 24px;box-shadow:var(--shadow-sm);text-align:center;position:sticky;top:80px}
+
+/* ──── AVATAR UPLOAD ──── */
+.avatar-zone{position:relative;display:inline-block;margin-bottom:20px}
+
+/* The circle */
+.avatar-circle{
+  width:130px;height:130px;border-radius:50%;
+  border:3px solid var(--t100);
+  background:linear-gradient(135deg,var(--t50) 0%,#EBF8F2 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;font-weight:800;color:var(--t400);
+  font-family:var(--fh);overflow:hidden;cursor:pointer;
+  transition:border-color .2s,box-shadow .2s;
+  box-shadow:0 0 0 4px var(--t50);
+  position:relative;
+}
+.avatar-circle:hover{border-color:var(--t400);box-shadow:0 0 0 4px rgba(29,158,117,.15)}
+.avatar-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.avatar-circle img.loaded{display:block}
+.avatar-initials{transition:opacity .2s}
+.avatar-circle.has-image .avatar-initials{display:none}
+
+/* Camera overlay */
+.avatar-overlay{
+  position:absolute;bottom:4px;right:4px;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--t400);border:2.5px solid var(--w);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;box-shadow:var(--shadow-md);
+}
+.avatar-overlay:hover{background:var(--t600);transform:scale(1.08)}
+.avatar-overlay svg{width:16px;height:16px;fill:#fff}
+
+/* Upload input hidden */
+#avatar-input{display:none}
+
+/* Drag overlay on circle hover */
+.avatar-circle::after{
+  content:'Click to upload';
+  position:absolute;inset:0;border-radius:50%;
+  background:rgba(15,110,86,.75);color:#fff;
+  font-size:12px;font-weight:700;font-family:var(--fh);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+  letter-spacing:.03em;
+}
+.avatar-circle:hover::after{opacity:1}
+.avatar-circle.has-image::after{content:'Change photo'}
+.avatar-circle.dragover{border-color:var(--t400);box-shadow:0 0 0 6px rgba(29,158,117,.2);background:var(--t50)}
+.avatar-circle.dragover::after{opacity:1;content:'Drop to upload'}
+
+/* Upload actions */
+.avatar-actions{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.btn-upload{padding:7px 16px;border-radius:var(--rfull);background:var(--t400);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all .18s;display:flex;align-items:center;gap:5px}
+.btn-upload:hover{background:var(--t600);transform:translateY(-1px)}
+.btn-remove{padding:7px 14px;border-radius:var(--rfull);background:transparent;color:var(--g400);border:0.5px solid var(--g200);font-size:12px;cursor:pointer;font-family:var(--fb);transition:all .15s;display:none}
+.btn-remove:hover{color:var(--red);border-color:var(--red)}
+.btn-remove.visible{display:inline-flex;align-items:center;gap:4px}
+
+/* Upload hint */
+.upload-hint{font-size:11px;color:var(--g400);margin-top:4px}
+
+/* Profile completion items */
+.profile-name{font-size:18px;font-weight:700;color:var(--bl);margin-bottom:3px;font-family:var(--fh)}
+.profile-role{display:inline-flex;align-items:center;gap:5px;background:var(--t50);color:var(--t600);border:0.5px solid var(--t100);border-radius:var(--rfull);padding:3px 12px;font-size:11px;font-weight:700;margin-bottom:16px}
+
+.checklist{text-align:left;display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:16px;border-top:0.5px solid var(--g100)}
+.check-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--g600)}
+.check-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--g200);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;transition:all .3s}
+.check-dot.done{background:var(--t400);border-color:var(--t400);color:#fff}
+.check-item.done .check-dot::before{content:'✓'}
+.check-item:not(.done) .check-dot::before{content:''}
+
+/* ══ FORM PANEL ══ */
+.form-panel{background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rxl);padding:28px 28px;box-shadow:var(--shadow-sm)}
+.section-title{font-size:15px;font-weight:700;color:var(--t800);margin-bottom:18px;padding-bottom:12px;border-bottom:0.5px solid var(--g100);display:flex;align-items:center;gap:8px}
+.section-title .icon{width:28px;height:28px;border-radius:8px;background:var(--t50);display:flex;align-items:center;justify-content:center;font-size:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;color:var(--g600);letter-spacing:.02em}
+.field label .req{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;padding:10px 13px;border:0.5px solid var(--g200);border-radius:var(--rmd);font-family:var(--fb);font-size:14px;color:var(--bl);background:var(--g50);transition:border-color .15s,box-shadow .15s;outline:none;resize:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--t400);background:var(--w);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.field textarea{min-height:90px;line-height:1.6}
+.field-hint{font-size:11px;color:var(--g400)}
+
+/* Specialties multi-select pills */
+.spec-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.spec-pill-opt{padding:6px 13px;border-radius:var(--rfull);border:0.5px solid var(--g200);background:var(--g50);font-size:12px;cursor:pointer;transition:all .15s;color:var(--g600);font-family:var(--fb);font-weight:500}
+.spec-pill-opt:hover{border-color:var(--t400);color:var(--t600)}
+.spec-pill-opt.sel{background:var(--t400);color:#fff;border-color:var(--t400)}
+
+/* Skills input */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:0.5px solid var(--g200);border-radius:var(--rmd);background:var(--g50);min-height:46px;cursor:text;transition:border-color .15s}
+.skills-wrap:focus-within{border-color:var(--t400);background:var(--w);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.skill-tag{display:inline-flex;align-items:center;gap:5px;background:var(--t50);color:var(--t600);border:0.5px solid var(--t100);border-radius:var(--rfull);padding:3px 10px;font-size:12px;font-weight:600}
+.skill-tag button{background:none;border:none;cursor:pointer;color:var(--t400);font-size:14px;line-height:1;padding:0;display:flex}
+.skill-tag button:hover{color:var(--red)}
+.skill-input{border:none;outline:none;background:transparent;font-family:var(--fb);font-size:13px;min-width:100px;flex:1;color:var(--bl)}
+
+/* Languages */
+.lang-row-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--g50)}
+.lang-name{font-size:13px;font-weight:600;min-width:100px}
+.lang-stars{display:flex;gap:3px}
+.lang-star{font-size:18px;cursor:pointer;opacity:.25;transition:all .15s}
+.lang-star.on{opacity:1}
+
+/* Experience item */
+.exp-item{border:0.5px solid var(--g100);border-radius:var(--rlg);padding:16px;margin-bottom:12px;position:relative;background:var(--g50)}
+.exp-item:last-of-type{margin-bottom:0}
+.exp-del{position:absolute;top:12px;right:12px;background:none;border:none;cursor:pointer;color:var(--g400);font-size:18px;transition:color .15s;line-height:1}
+.exp-del:hover{color:var(--red)}
+[dir=rtl] .exp-del{right:auto;left:12px}
+.btn-add{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--rfull);border:1.5px dashed var(--t100);background:transparent;color:var(--t600);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all .15s;margin-top:10px}
+.btn-add:hover{border-color:var(--t400);background:var(--t50)}
+
+/* ── FILE / CERT UPLOAD ── */
+.cert-drop{border:1.5px dashed var(--g200);border-radius:var(--rlg);padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--g50)}
+.cert-drop:hover,.cert-drop.dragover{border-color:var(--t400);background:var(--t50)}
+.cert-drop .drop-icon{font-size:28px;margin-bottom:8px}
+.cert-drop p{font-size:13px;color:var(--g400)}
+.cert-drop strong{color:var(--t600)}
+.cert-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cert-file{display:flex;align-items:center;gap:10px;background:var(--w);border:0.5px solid var(--g100);border-radius:var(--rmd);padding:10px 13px}
+.cert-file .cf-icon{font-size:20px}
+.cert-file .cf-name{font-size:13px;font-weight:600;flex:1}
+.cert-file .cf-size{font-size:11px;color:var(--g400)}
+.cert-file .cf-del{background:none;border:none;cursor:pointer;color:var(--g400);font-size:16px;transition:color .15s}
+.cert-file .cf-del:hover{color:var(--red)}
+
+/* ── SAVE BUTTON ── */
+.form-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:28px;padding-top:20px;border-top:0.5px solid var(--g100)}
+.btn-save{padding:12px 32px;border-radius:var(--rmd);background:var(--t400);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all .18s;display:flex;align-items:center;gap:8px}
+.btn-save:hover{background:var(--t600);transform:translateY(-1px);box-shadow:0 4px 14px rgba(29,158,117,.3)}
+.btn-save:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-preview{padding:12px 20px;border-radius:var(--rmd);background:transparent;color:var(--t600);border:1.5px solid var(--t100);font-size:15px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all .15s}
+.btn-preview:hover{background:var(--t50)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--t800);color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:999;display:flex;align-items:center;gap:10px;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+[dir=rtl] .toast{right:auto;left:24px}
+
+/* ── RTL ── */
+[dir=rtl] .nav{flex-direction:row-reverse}
+[dir=rtl] .form-actions{flex-direction:row-reverse}
+[dir=rtl] .field label{text-align:right}
+[dir=rtl] .lang-name{text-align:right}
+[dir=rtl] .checklist{text-align:right}
+[dir=rtl] .check-item{flex-direction:row-reverse}
+[dir=rtl] .breadcrumb{flex-direction:row-reverse}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .grid{grid-template-columns:1fr}
+  .avatar-card{position:static}
+  .form-row{grid-template-columns:1fr}
+  .form-actions{flex-direction:column}
+  .btn-save,.btn-preview{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <a class="nav-logo" href="/index.html">
+    <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="160" r="136" fill="#0F6E56"/>
+      <g transform="translate(160,160)">
+        <path d="M-20 -60 A68 68 0 1 0 -20 60 L-20 42 A50 50 0 1 1 -20 -42 Z" fill="#fff"/>
+        <rect x="28" y="-62" width="44" height="124" fill="#0F6E56"/>
+        <polygon points="28,-62 72,-62 56,-28 28,-28" fill="#0F6E56"/>
+        <polygon points="28,62 72,62 56,28 28,28" fill="#0F6E56"/>
+        <rect x="44" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <rect x="108" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <polygon points="44,-60 62,-60 88,8 70,8" fill="#fff"/>
+        <polygon points="126,-60 108,-60 82,8 100,8" fill="#fff"/>
+        <path d="M-88 -84 C-88 -130 34 -136 34 -96" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-88 -84 C-88 -52 -104 -20 -104 16 C-104 60 -72 96 -30 106 C-8 112 22 106 38 88" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="46" cy="96" r="16" fill="#9FE1CB"/><circle cx="46" cy="96" r="9" fill="#0F6E56"/>
+      </g>
+    </svg>
+    <span>CARE MATCH</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-chip">
+      <div class="nav-av" id="nav-av">?</div>
+      <span class="nav-nm" id="nav-nm">My Profile</span>
+    </div>
+    <button class="nav-btn" onclick="CM.Auth.logout()">Sign Out</button>
+  </div>
+</nav>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="/pages/dashboard.html">Dashboard</a>
+    <span>›</span>
+    <span id="bc-label">My Profile & CV</span>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1 id="page-title">Build Your Professional Profile</h1>
+    <p id="page-sub">A complete profile gets 5× more interview requests from employers.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span class="progress-label" id="prog-label">Profile Complete</span>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:40%"></div></div>
+    <span class="progress-pct" id="prog-pct">40%</span>
+  </div>
+
+  <!-- Lang Toggle -->
+  <div style="display:flex;gap:6px;margin-bottom:20px">
+    <button style="padding:4px 14px;border-radius:9999px;border:0.5px solid #D3D1C7;background:transparent;cursor:pointer;font-size:12px;font-weight:700;font-family:Tajawal,sans-serif;color:#5F5E5A;transition:all .15s" data-lang="en" class="lbtn active" onclick="setL('en')">English</button>
+    <button style="padding:4px 14px;border-radius:9999px;border:0.5px solid #D3D1C7;background:transparent;cursor:pointer;font-size:12px;font-weight:700;font-family:Tajawal,sans-serif;color:#5F5E5A;transition:all .15s" data-lang="ar" class="lbtn" onclick="setL('ar')">العربية</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- ══ LEFT: AVATAR CARD ══ -->
+    <div class="avatar-card">
+
+      <!-- ─── AVATAR UPLOAD COMPONENT ─── -->
+      <div class="avatar-zone">
+        <div class="avatar-circle" id="avatar-circle" onclick="document.getElementById('avatar-input').click()" title="Click to upload photo">
+          <img id="avatar-preview" src="" alt="Profile photo"/>
+          <span class="avatar-initials" id="avatar-initials">?</span>
+        </div>
+        <div class="avatar-overlay" onclick="document.getElementById('avatar-input').click()" title="Change photo">
+          <svg viewBox="0 0 24 24"><path d="M12 15.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4zm0-8.5a5.3 5.3 0 1 1 0 10.6A5.3 5.3 0 0 1 12 6.7zm5.6-2.7H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2.4L8 2h8l1.6 2zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>
+        </div>
+        <input type="file" id="avatar-input" accept="image/*"/>
+      </div>
+
+      <div id="profile-name" class="profile-name">Your Name</div>
+      <div class="profile-role">🩺 <span id="profile-role-text">Healthcare Professional</span></div>
+
+      <!-- Upload action buttons -->
+      <div class="avatar-actions">
+        <button class="btn-upload" onclick="document.getElementById('avatar-input').click()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+          <span id="btn-upload-lbl">Upload Photo</span>
+        </button>
+        <button class="btn-remove" id="btn-remove">
+          <span>✕</span>
+          <span id="btn-remove-lbl">Remove</span>
+        </button>
+      </div>
+      <div class="upload-hint" id="upload-hint">JPG, PNG or WEBP · Max 5MB</div>
+
+      <!-- Profile completion checklist -->
+      <div class="checklist" id="checklist">
+        <div class="check-item done" id="chk-avatar">
+          <div class="check-dot"></div>
+          <span id="chk-avatar-lbl">Profile photo</span>
+        </div>
+        <div class="check-item" id="chk-name">
+          <div class="check-dot"></div>
+          <span id="chk-name-lbl">Full name & contact</span>
+        </div>
+        <div class="check-item" id="chk-specialty">
+          <div class="check-dot"></div>
+          <span id="chk-specialty-lbl">Specialty selected</span>
+        </div>
+        <div class="check-item" id="chk-exp">
+          <div class="check-dot"></div>
+          <span id="chk-exp-lbl">Work experience</span>
+        </div>
+        <div class="check-item" id="chk-schs">
+          <div class="check-dot"></div>
+          <span id="chk-schs-lbl">SCHS license</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RIGHT: FORM PANELS ══ -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+
+      <!-- ─── PERSONAL INFO ─── -->
+      <div class="form-panel">
+        <div class="section-title"><div class="icon">👤</div><span id="sec-personal">Personal Information</span></div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lbl-fname">First Name <span class="req">*</span></label>
+            <input type="text" id="fname" placeholder="Ahmed" oninput="updateChecks()"/>
+          </div>
+          <div class="field">
+            <label id="lbl-lname">Last Name <span class="req">*</span></label>
+            <input type="text" id="lname" placeholder="Al-Zahrani" oninput="updateChecks()"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lbl-email">Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="ahmed@example.com" oninput="updateChecks()"/>
+          </div>
+          <div class="field">
+            <label id="lbl-phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+966 5X XXX XXXX"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lbl-city">City</label>
+            <select id="city">
+              <option value="">Select city...</option>
+              <option>Riyadh · الرياض</option>
+              <option>Jeddah · جدة</option>
+              <option>Mecca · مكة المكرمة</option>
+              <option>Medina · المدينة المنورة</option>
+              <option>Dammam · الدمام</option>
+              <option>Khobar · الخبر</option>
+              <option>Tabuk · تبوك</option>
+              <option>Dubai · دبي</option>
+              <option>Abu Dhabi · أبوظبي</option>
+              <option>Kuwait City · الكويت</option>
+              <option>Doha · الدوحة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lbl-nationality">Nationality</label>
+            <select id="nationality">
+              <option value="">Select...</option>
+              <option>Saudi Arabian · سعودي</option>
+              <option>Egyptian · مصري</option>
+              <option>Jordanian · أردني</option>
+              <option>Sudanese · سوداني</option>
+              <option>Filipino · فلبيني</option>
+              <option>Indian · هندي</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field">
+            <label id="lbl-bio">Professional Summary</label>
+            <textarea id="bio" placeholder="A brief summary of your experience, strengths, and career goals..."></textarea>
+            <span class="field-hint" id="hint-bio">Tip: Mention your specialty, years of experience, and key achievements.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SPECIALTY & SKILLS ─── -->
+      <div class="form-panel">
+        <div class="section-title"><div class="icon">🩺</div><span id="sec-specialty">Specialty & Skills</span></div>
+
+        <div class="field" style="margin-bottom:16px">
+          <label id="lbl-specialty">Primary Specialty <span class="req">*</span></label>
+          <div class="spec-grid" id="spec-grid">
+            <div class="spec-pill-opt sel" data-val="ICU / Critical Care" onclick="toggleSpec(this)">ICU / Critical Care</div>
+            <div class="spec-pill-opt" data-val="Emergency Medicine" onclick="toggleSpec(this)">Emergency Medicine</div>
+            <div class="spec-pill-opt" data-val="Pediatrics" onclick="toggleSpec(this)">Pediatrics</div>
+            <div class="spec-pill-opt" data-val="Cardiology" onclick="toggleSpec(this)">Cardiology</div>
+            <div class="spec-pill-opt" data-val="Radiology" onclick="toggleSpec(this)">Radiology</div>
+            <div class="spec-pill-opt" data-val="OR / Surgery" onclick="toggleSpec(this)">OR / Surgery</div>
+            <div class="spec-pill-opt" data-val="Anesthesia" onclick="toggleSpec(this)">Anesthesia</div>
+            <div class="spec-pill-opt" data-val="Oncology" onclick="toggleSpec(this)">Oncology</div>
+            <div class="spec-pill-opt" data-val="Home Health" onclick="toggleSpec(this)">Home Health</div>
+            <div class="spec-pill-opt" data-val="Psychiatry" onclick="toggleSpec(this)">Psychiatry</div>
+            <div class="spec-pill-opt" data-val="Physical Therapy" onclick="toggleSpec(this)">Physical Therapy</div>
+            <div class="spec-pill-opt" data-val="Telemedicine" onclick="toggleSpec(this)">Telemedicine</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px">
+          <label id="lbl-years">Years of Experience</label>
+          <select id="years-exp">
+            <option value="">Select...</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>3–5 years</option>
+            <option>6–10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="lbl-skills">Clinical Skills</label>
+          <div class="skills-wrap" id="skills-wrap" onclick="document.getElementById('skill-input').focus()">
+            <span class="skill-tag">Ventilator Management <button onclick="removeSkill(this)" type="button">×</button></span>
+            <span class="skill-tag">ACLS Certified <button onclick="removeSkill(this)" type="button">×</button></span>
+            <span class="skill-tag">Hemodynamic Monitoring <button onclick="removeSkill(this)" type="button">×</button></span>
+            <input type="text" id="skill-input" class="skill-input" placeholder="Type a skill and press Enter..." onkeydown="addSkill(event)"/>
+          </div>
+          <span class="field-hint" id="hint-skills">Press Enter or comma to add a skill</span>
+        </div>
+      </div>
+
+      <!-- ─── WORK EXPERIENCE ─── -->
+      <div class="form-panel">
+        <div class="section-title"><div class="icon">🏥</div><span id="sec-exp">Work Experience</span></div>
+        <div id="exp-list">
+          <div class="exp-item">
+            <button class="exp-del" onclick="this.closest('.exp-item').remove();updateChecks()" type="button" title="Remove">×</button>
+            <div class="form-row">
+              <div class="field">
+                <label id="lbl-jobtitle">Job Title</label>
+                <input type="text" placeholder="Senior ICU Nurse" oninput="updateChecks()"/>
+              </div>
+              <div class="field">
+                <label id="lbl-hospital-lbl">Hospital / Facility</label>
+                <input type="text" placeholder="King Faisal Specialist Hospital"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Start Date</label>
+                <input type="month" value="2021-03"/>
+              </div>
+              <div class="field">
+                <label>End Date</label>
+                <input type="month" placeholder="Present"/>
+              </div>
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea placeholder="Describe your responsibilities and achievements..."></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" onclick="addExp()" type="button" id="btn-add-exp">
+          <span>＋</span> <span id="add-exp-lbl">Add Experience</span>
+        </button>
+      </div>
+
+      <!-- ─── LICENSES & CREDENTIALS ─── -->
+      <div class="form-panel">
+        <div class="section-title"><div class="icon">📋</div><span id="sec-lic">Licenses & Credentials</span></div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lbl-schs">SCHS License Number</label>
+            <input type="text" id="schs" placeholder="SCH-XXXXX" oninput="updateChecks()"/>
+          </div>
+          <div class="field">
+            <label id="lbl-schs-exp">Expiry Date</label>
+            <input type="date" id="schs-exp"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>BLS / ACLS Certificate</label>
+            <select>
+              <option value="">Select status...</option>
+              <option>Current (valid)</option>
+              <option>Renewal due soon</option>
+              <option>Not certified</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>BLS Expiry</label>
+            <input type="date"/>
+          </div>
+        </div>
+
+        <!-- Certificate upload -->
+        <div class="field" style="margin-top:4px">
+          <label id="lbl-cert-upload">Upload Certificates / Documents</label>
+          <div class="cert-drop" id="cert-drop" onclick="document.getElementById('cert-input').click()">
+            <div class="drop-icon">📎</div>
+            <p><strong>Click to browse</strong> or drag and drop files here</p>
+            <p style="font-size:11px;margin-top:4px">PDF, JPG, PNG · Max 10MB each</p>
+          </div>
+          <input type="file" id="cert-input" accept=".pdf,.jpg,.jpeg,.png" multiple style="display:none"/>
+          <div class="cert-list" id="cert-list"></div>
+        </div>
+      </div>
+
+      <!-- ─── LANGUAGES ─── -->
+      <div class="form-panel">
+        <div class="section-title"><div class="icon">🌐</div><span id="sec-lang">Languages</span></div>
+        <div id="lang-list">
+          <div class="lang-row-item">
+            <span class="lang-name">Arabic · عربي</span>
+            <div class="lang-stars" data-lang="arabic">
+              <span class="lang-star on" onclick="setLangLevel(this,1)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,2)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,3)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,4)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,5)">★</span>
+            </div>
+            <span style="font-size:11px;color:var(--g400);min-width:60px">Native</span>
+          </div>
+          <div class="lang-row-item">
+            <span class="lang-name">English</span>
+            <div class="lang-stars" data-lang="english">
+              <span class="lang-star on" onclick="setLangLevel(this,1)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,2)">★</span>
+              <span class="lang-star on" onclick="setLangLevel(this,3)">★</span>
+              <span class="lang-star" onclick="setLangLevel(this,4)">★</span>
+              <span class="lang-star" onclick="setLangLevel(this,5)">★</span>
+            </div>
+            <span style="font-size:11px;color:var(--g400);min-width:60px">Professional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── FORM ACTIONS ─── -->
+      <div class="form-actions">
+        <button class="btn-preview" onclick="showToast('📄 CV preview coming soon · معاينة السيرة الذاتية قريباً')" id="btn-preview">Preview CV</button>
+        <button class="btn-save" id="btn-save" onclick="saveProfile()">
+          <span>💾</span>
+          <span id="btn-save-lbl">Save Profile</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/supabase-config.js"></script>
+<script src="/assets/auth.js"></script>
+<script>
+// Guard
+if(!CM.DB.isLoggedIn()) window.location.href='/pages/login.html';
+const user = CM.DB.currentUser();
+if(!user) CM.Auth.logout();
+
+// Populate nav & initials
+document.getElementById('nav-av').textContent = user.avatar;
+document.getElementById('nav-nm').textContent = user.name;
+document.getElementById('avatar-initials').textContent = user.avatar;
+document.getElementById('profile-name').textContent = user.name;
+
+// Pre-fill from user data
+if(user.email) document.getElementById('email').value = user.email;
+if(user.phone) document.getElementById('phone').value = user.phone;
+const nameParts = user.name.split(' ');
+if(nameParts[0]) document.getElementById('fname').value = nameParts[0];
+if(nameParts[1]) document.getElementById('lname').value = nameParts.slice(1).join(' ');
+if(user.schs) document.getElementById('schs').value = user.schs;
+
+// ─── AVATAR UPLOAD ───
+const avatarCircle = document.getElementById('avatar-circle');
+const avatarPreview = document.getElementById('avatar-preview');
+const btnRemove = document.getElementById('btn-remove');
+let hasAvatar = false;
+
+document.getElementById('avatar-input').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(file) loadAvatarFile(file);
+});
+
+function loadAvatarFile(file){
+  if(file.size > 5 * 1024 * 1024){
+    showToast('⚠️ File too large · الملف كبير جداً (max 5MB)'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    avatarPreview.src = ev.target.result;
+    avatarPreview.onload = () => {
+      avatarPreview.classList.add('loaded');
+      avatarCircle.classList.add('has-image');
+      btnRemove.classList.add('visible');
+      hasAvatar = true;
+      // Update nav avatar too
+      document.getElementById('nav-av').style.padding = '0';
+      document.getElementById('nav-av').innerHTML = '<img src="'+ev.target.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/>';
+      updateChecks();
+      showToast('✅ Photo uploaded · تم رفع الصورة');
+    };
+  };
+  reader.readAsDataURL(file);
+}
+
+// Remove avatar
+btnRemove.addEventListener('click', function(){
+  avatarPreview.src='';
+  avatarPreview.classList.remove('loaded');
+  avatarCircle.classList.remove('has-image');
+  btnRemove.classList.remove('visible');
+  hasAvatar = false;
+  document.getElementById('avatar-input').value='';
+  document.getElementById('nav-av').innerHTML = user.avatar;
+  document.getElementById('nav-av').style.padding = '';
+  updateChecks();
+  showToast('🗑️ Photo removed · تمت إزالة الصورة');
+});
+
+// Drag & drop on avatar circle
+avatarCircle.addEventListener('dragover', e => { e.preventDefault(); avatarCircle.classList.add('dragover'); });
+avatarCircle.addEventListener('dragleave', () => avatarCircle.classList.remove('dragover'));
+avatarCircle.addEventListener('drop', e => {
+  e.preventDefault(); avatarCircle.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if(file && file.type.startsWith('image/')) loadAvatarFile(file);
+});
+
+// ─── SPECIALTIES ───
+let selectedSpecs = ['ICU / Critical Care'];
+function toggleSpec(el){
+  const val = el.getAttribute('data-val');
+  if(el.classList.contains('sel')){
+    if(selectedSpecs.length===1){showToast('⚠️ Select at least one specialty'); return;}
+    el.classList.remove('sel');
+    selectedSpecs = selectedSpecs.filter(s=>s!==val);
+  } else {
+    el.classList.add('sel');
+    selectedSpecs.push(val);
+  }
+  updateChecks();
+}
+
+// ─── SKILLS ───
+function addSkill(e){
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const val = document.getElementById('skill-input').value.trim().replace(',','');
+    if(!val) return;
+    const wrap = document.getElementById('skills-wrap');
+    const input = document.getElementById('skill-input');
+    const tag = document.createElement('span');
+    tag.className = 'skill-tag';
+    tag.innerHTML = val + ' <button onclick="removeSkill(this)" type="button">×</button>';
+    wrap.insertBefore(tag, input);
+    input.value = '';
+  }
+}
+function removeSkill(btn){ btn.closest('.skill-tag').remove(); }
+
+// ─── EXPERIENCE ───
+function addExp(){
+  const list = document.getElementById('exp-list');
+  const div = document.createElement('div');
+  div.className = 'exp-item';
+  div.style.marginTop = '12px';
+  div.innerHTML = `
+    <button class="exp-del" onclick="this.closest('.exp-item').remove();updateChecks()" type="button">×</button>
+    <div class="form-row">
+      <div class="field"><label>Job Title</label><input type="text" placeholder="Job title..." oninput="updateChecks()"/></div>
+      <div class="field"><label>Hospital / Facility</label><input type="text" placeholder="Hospital name..."/></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Start Date</label><input type="month"/></div>
+      <div class="field"><label>End Date</label><input type="month"/></div>
+    </div>
+    <div class="field"><label>Description</label><textarea placeholder="Responsibilities..."></textarea></div>`;
+  list.appendChild(div);
+  updateChecks();
+}
+
+// ─── LANGUAGE STARS ───
+function setLangLevel(star, level){
+  const container = star.closest('.lang-stars');
+  const stars = container.querySelectorAll('.lang-star');
+  const labels = ['Beginner','Elementary','Intermediate','Professional','Native'];
+  stars.forEach((s,i) => s.classList.toggle('on', i < level));
+  star.closest('.lang-row-item').querySelector('span:last-child').textContent = labels[level-1]||'';
+}
+
+// ─── CERT UPLOAD ───
+const certDrop = document.getElementById('cert-drop');
+const certInput = document.getElementById('cert-input');
+const certList = document.getElementById('cert-list');
+
+certInput.addEventListener('change', function(){
+  Array.from(this.files).forEach(addCert);
+});
+certDrop.addEventListener('dragover', e=>{e.preventDefault();certDrop.classList.add('dragover');});
+certDrop.addEventListener('dragleave', ()=>certDrop.classList.remove('dragover'));
+certDrop.addEventListener('drop', e=>{
+  e.preventDefault(); certDrop.classList.remove('dragover');
+  Array.from(e.dataTransfer.files).forEach(addCert);
+});
+
+function addCert(file){
+  const icons = {'application/pdf':'📄','image/jpeg':'🖼️','image/png':'🖼️'};
+  const icon = icons[file.type]||'📎';
+  const size = (file.size/1024).toFixed(0)+'KB';
+  const div = document.createElement('div');
+  div.className = 'cert-file';
+  div.innerHTML = `<span class="cf-icon">${icon}</span><span class="cf-name">${file.name}</span><span class="cf-size">${size}</span><button class="cf-del" onclick="this.closest('.cert-file').remove()" type="button">×</button>`;
+  certList.appendChild(div);
+  showToast('📎 '+file.name+' added');
+}
+
+// ─── PROGRESS & CHECKS ───
+function updateChecks(){
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const expItems = document.querySelectorAll('#exp-list .exp-item input[type=text]');
+  const hasExpTitle = Array.from(expItems).some(i=>i.value.trim());
+  const schs = document.getElementById('schs').value.trim();
+
+  const checks = {
+    'chk-avatar': hasAvatar,
+    'chk-name': !!(fname && lname && email),
+    'chk-specialty': selectedSpecs.length > 0,
+    'chk-exp': hasExpTitle,
+    'chk-schs': schs.length > 3,
+  };
+
+  let done = 0;
+  Object.keys(checks).forEach(id=>{
+    const item = document.getElementById(id);
+    if(!item) return;
+    item.classList.toggle('done', checks[id]);
+    if(checks[id]) done++;
+  });
+
+  const pct = Math.round((done / Object.keys(checks).length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+
+  // Update profile name live
+  if(fname||lname) {
+    document.getElementById('profile-name').textContent = [fname,lname].filter(Boolean).join(' ');
+    document.getElementById('nav-nm').textContent = [fname,lname].filter(Boolean).join(' ');
+  }
+}
+
+// ─── SAVE ───
+function saveProfile(){
+  const btn = document.getElementById('btn-save');
+  btn.disabled = true; btn.innerHTML = '<span>⏳</span><span>Saving...</span>';
+  setTimeout(()=>{
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const fullName = [fname,lname].filter(Boolean).join(' ');
+    if(fullName) CM.DB.updateUser(user.id, { name: fullName, specialty: selectedSpecs[0]||'', phone: document.getElementById('phone').value, schs: document.getElementById('schs').value });
+    btn.disabled = false; btn.innerHTML = '<span>✅</span><span id="btn-save-lbl">Profile Saved!</span>';
+    setTimeout(()=>{ btn.innerHTML = '<span>💾</span><span id="btn-save-lbl">Save Profile</span>'; }, 3000);
+    showToast('✅ Profile saved successfully · تم حفظ الملف الشخصي');
+  }, 800);
+}
+
+// ─── TOAST ───
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ─── LANGUAGE TOGGLE ───
+const TL = {
+  en:{'bc-label':'My Profile & CV','page-title':'Build Your Professional Profile','page-sub':'A complete profile gets 5× more interview requests from employers.','prog-label':'Profile Complete','sec-personal':'Personal Information','lbl-fname':'First Name','lbl-lname':'Last Name','lbl-email':'Email','lbl-phone':'Phone','lbl-city':'City','lbl-nationality':'Nationality','lbl-bio':'Professional Summary','hint-bio':'Tip: Mention your specialty, years of experience, and key achievements.','sec-specialty':'Specialty & Skills','lbl-specialty':'Primary Specialty','lbl-years':'Years of Experience','lbl-skills':'Clinical Skills','hint-skills':'Press Enter or comma to add a skill','sec-exp':'Work Experience','btn-add-exp':'Add Experience','lbl-jobtitle':'Job Title','lbl-hospital-lbl':'Hospital / Facility','sec-lic':'Licenses & Credentials','lbl-schs':'SCHS License Number','lbl-schs-exp':'Expiry Date','lbl-cert-upload':'Upload Certificates / Documents','sec-lang':'Languages','btn-preview':'Preview CV','btn-save-lbl':'Save Profile','btn-upload-lbl':'Upload Photo','btn-remove-lbl':'Remove','upload-hint':'JPG, PNG or WEBP · Max 5MB','chk-avatar-lbl':'Profile photo','chk-name-lbl':'Full name & contact','chk-specialty-lbl':'Specialty selected','chk-exp-lbl':'Work experience','chk-schs-lbl':'SCHS license','profile-role-text':'Healthcare Professional'},
+  ar:{'bc-label':'ملفي الشخصي وسيرتي','page-title':'أنشئ ملفك المهني','page-sub':'الملف الكامل يجلب 5× أكثر من طلبات المقابلة من أصحاب العمل.','prog-label':'اكتمال الملف','sec-personal':'المعلومات الشخصية','lbl-fname':'الاسم الأول','lbl-lname':'اسم العائلة','lbl-email':'البريد الإلكتروني','lbl-phone':'رقم الجوال','lbl-city':'المدينة','lbl-nationality':'الجنسية','lbl-bio':'الملخص المهني','hint-bio':'نصيحة: اذكر تخصصك وسنوات الخبرة وأبرز إنجازاتك.','sec-specialty':'التخصص والمهارات','lbl-specialty':'التخصص الرئيسي','lbl-years':'سنوات الخبرة','lbl-skills':'المهارات السريرية','hint-skills':'اضغط Enter أو الفاصلة لإضافة مهارة','sec-exp':'الخبرات الوظيفية','btn-add-exp':'إضافة خبرة','lbl-jobtitle':'المسمى الوظيفي','lbl-hospital-lbl':'المستشفى / المنشأة','sec-lic':'التراخيص والاعتمادات','lbl-schs':'رقم ترخيص SCHS','lbl-schs-exp':'تاريخ الانتهاء','lbl-cert-upload':'رفع الشهادات والمستندات','sec-lang':'اللغات','btn-preview':'معاينة السيرة الذاتية','btn-save-lbl':'حفظ الملف','btn-upload-lbl':'رفع صورة','btn-remove-lbl':'حذف','upload-hint':'JPG أو PNG أو WEBP · الحد الأقصى 5MB','chk-avatar-lbl':'الصورة الشخصية','chk-name-lbl':'الاسم الكامل والتواصل','chk-specialty-lbl':'التخصص محدد','chk-exp-lbl':'الخبرات الوظيفية','chk-schs-lbl':'ترخيص SCHS','profile-role-text':'كادر صحي'}
+};
+
+function setL(lang){
+  const t=TL[lang],isAr=lang==='ar';
+  document.documentElement.setAttribute('lang',lang);
+  document.documentElement.setAttribute('dir',isAr?'rtl':'ltr');
+  Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el)el.innerHTML=t[k]});
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-lang')===lang));
+}
+
+// Init
+updateChecks();
+</script>
+</body>
+</html>

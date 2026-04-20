@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In · تسجيل الدخول — Care Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--t50:#E1F5EE;--t100:#9FE1CB;--t400:#1D9E75;--t600:#0F6E56;--t800:#085041;--t900:#062E22;--g50:#F1EFE8;--g100:#D3D1C7;--g400:#888780;--g600:#5F5E5A;--red:#E24B4A;--w:#fff;--fh:'Montserrat',sans-serif;--fb:'Tajawal','Segoe UI',Arial,sans-serif;--rmd:10px;--rlg:16px;--rfull:9999px}
+html,body{height:100%}
+body{font-family:var(--fb);background:linear-gradient(135deg,var(--t900) 0%,var(--t800) 50%,var(--t600) 100%);display:flex;flex-direction:column;min-height:100vh;color:var(--w);-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.nav{padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo span{font-size:16px;font-weight:800;color:#9FE1CB;font-family:var(--fh)}
+.nav-link{color:var(--t100);font-size:13px;text-decoration:none;opacity:.8;transition:opacity .15s}
+.nav-link:hover{opacity:1}
+
+/* CARD */
+.center{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--w);border-radius:20px;padding:40px 36px;width:100%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+.card-header{text-align:center;margin-bottom:28px}
+.card-header h1{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--t800);margin-bottom:6px}
+.card-header p{font-size:13px;color:var(--g600)}
+
+/* LANG TOGGLE */
+.lang-row{display:flex;justify-content:center;gap:6px;margin-bottom:24px}
+.lbtn{padding:4px 14px;border-radius:var(--rfull);border:0.5px solid var(--g100);background:transparent;cursor:pointer;font-size:12px;font-weight:700;font-family:var(--fb);color:var(--g600);transition:all .15s}
+.lbtn.active{background:var(--t400);color:#fff;border-color:var(--t400)}
+
+/* FORM */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--g600);margin-bottom:6px;letter-spacing:.03em}
+.field input,.field select{width:100%;padding:11px 14px;border:0.5px solid var(--g100);border-radius:var(--rmd);font-family:var(--fb);font-size:14px;color:#1a1a1a;background:var(--g50);transition:border-color .15s;outline:none}
+.field input:focus,.field select:focus{border-color:var(--t400);background:var(--w)}
+.field input.error{border-color:var(--red)}
+
+/* PASSWORD TOGGLE */
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:42px}
+.pw-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--g400);font-size:18px;line-height:1;padding:2px}
+[dir=rtl] .pw-wrap input{padding-right:14px;padding-left:42px}
+[dir=rtl] .pw-eye{right:auto;left:12px}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--g400);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--g100)}
+
+/* BUTTONS */
+.btn-submit{width:100%;padding:13px;border-radius:var(--rmd);background:var(--t400);color:#fff;font-family:var(--fb);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .18s;margin-top:4px}
+.btn-submit:hover{background:var(--t600);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* ALERT */
+.alert{display:none;padding:11px 14px;border-radius:var(--rmd);font-size:13px;margin-bottom:16px;border:0.5px solid var(--red);background:#FFF5F5;color:var(--red)}
+.alert.success{border-color:#9FE1CB;background:#E1F5EE;color:var(--t600)}
+
+/* LINKS */
+.auth-links{text-align:center;margin-top:20px;font-size:13px;color:var(--g400)}
+.auth-links a{color:var(--t400);font-weight:700;text-decoration:none}
+.auth-links a:hover{text-decoration:underline}
+
+/* DEMO BOX */
+.demo-box{background:var(--t50);border:0.5px solid var(--t100);border-radius:var(--rmd);padding:12px 14px;margin-top:16px;font-size:12px;color:var(--t600)}
+.demo-box strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+
+/* RTL */
+[dir=rtl] .nav{flex-direction:row-reverse}
+[dir=rtl] .lang-row{flex-direction:row-reverse}
+
+@media(max-width:480px){.card{padding:28px 20px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="/index.html">
+    <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="160" r="136" fill="#0F6E56"/>
+      <g transform="translate(160,160)">
+        <path d="M-20 -60 A68 68 0 1 0 -20 60 L-20 42 A50 50 0 1 1 -20 -42 Z" fill="#fff"/>
+        <rect x="28" y="-62" width="44" height="124" fill="#0F6E56"/>
+        <polygon points="28,-62 72,-62 56,-28 28,-28" fill="#0F6E56"/>
+        <polygon points="28,62 72,62 56,28 28,28" fill="#0F6E56"/>
+        <rect x="44" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <rect x="108" y="-60" width="18" height="120" rx="4" fill="#fff"/>
+        <polygon points="44,-60 62,-60 88,8 70,8" fill="#fff"/>
+        <polygon points="126,-60 108,-60 82,8 100,8" fill="#fff"/>
+        <path d="M-88 -84 C-88 -130 34 -136 34 -96" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-88 -84 C-88 -52 -104 -20 -104 16 C-104 60 -72 96 -30 106 C-8 112 22 106 38 88" fill="none" stroke="#9FE1CB" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="46" cy="96" r="16" fill="#9FE1CB"/><circle cx="46" cy="96" r="9" fill="#0F6E56"/>
+      </g>
+    </svg>
+    <span>CARE MATCH</span>
+  </a>
+  <a class="nav-link" href="/index.html" id="back-link">← Back to Home</a>
+</nav>
+
+<!-- CARD -->
+<div class="center">
+  <div class="card">
+    <div class="lang-row">
+      <button class="lbtn active" data-lang="en">English</button>
+      <button class="lbtn" data-lang="ar">العربية</button>
+    </div>
+
+    <div class="card-header">
+      <h1 id="title">Welcome Back</h1>
+      <p id="subtitle">Sign in to your Care Match account</p>
+    </div>
+
+    <div class="alert" id="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label id="lbl-email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required/>
+      </div>
+      <div class="field">
+        <label id="lbl-pass">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required/>
+          <button type="button" class="pw-eye" id="pw-toggle" tabindex="-1">👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">Sign In</button>
+    </form>
+
+    <div class="divider" id="divider-text">or</div>
+
+    <div class="auth-links">
+      <span id="no-account">Don't have an account?</span>
+      <a href="/pages/register.html" id="reg-link"> Create account</a>
+    </div>
+    <div class="auth-links" style="margin-top:8px">
+      <a href="/index.html" id="forgot-link" style="color:var(--g400);font-weight:400">Forgot password?</a>
+    </div>
+
+    <!-- Demo credentials -->
+    <div class="demo-box">
+      <strong id="demo-label">Demo Accounts</strong>
+      <div id="demo-pro">🩺 Professional: nora@demo.com / demo1234</div>
+      <div id="demo-emp" style="margin-top:4px">🏥 Employer: ahmed@demo.com / demo1234</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/supabase-config.js"></script>
+<script src="/assets/auth.js"></script>
+<script>
+const T={
+  en:{title:'Welcome Back',subtitle:'Sign in to your Care Match account','lbl-email':'Email Address','lbl-pass':'Password','submit-btn':'Sign In','divider-text':'or','no-account':"Don't have an account?",'reg-link':' Create account','forgot-link':'Forgot password?','back-link':'← Back to Home','demo-label':'Demo Accounts','demo-pro':'🩺 Professional: nora@demo.com / demo1234','demo-emp':'🏥 Employer: ahmed@demo.com / demo1234','ph-email':'you@example.com','ph-pass':'••••••••'},
+  ar:{title:'أهلاً بعودتك',subtitle:'سجّل دخولك إلى حساب كير ماتش','lbl-email':'البريد الإلكتروني','lbl-pass':'كلمة المرور','submit-btn':'تسجيل الدخول','divider-text':'أو','no-account':'ليس لديك حساب؟','reg-link':' إنشاء حساب','forgot-link':'نسيت كلمة المرور؟','back-link':'→ العودة للرئيسية','demo-label':'حسابات تجريبية','demo-pro':'🩺 كادر صحي: nora@demo.com / demo1234','demo-emp':'🏥 صاحب عمل: ahmed@demo.com / demo1234','ph-email':'بريدك@مثال.com','ph-pass':'••••••••'}
+};
+
+function setL(lang){
+  const t=T[lang],isAr=lang==='ar';
+  document.documentElement.setAttribute('lang',lang);
+  document.documentElement.setAttribute('dir',isAr?'rtl':'ltr');
+  Object.keys(t).forEach(k=>{
+    const el=document.getElementById(k);
+    if(!el)return;
+    if(el.tagName==='INPUT'&&k.startsWith('ph-'))el.placeholder=t[k];
+    else if(el.tagName==='A')el.textContent=t[k];
+    else el.innerHTML=t[k];
+  });
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-lang')===lang));
+}
+document.querySelectorAll('.lbtn').forEach(b=>b.addEventListener('click',()=>setL(b.getAttribute('data-lang'))));
+
+// Redirect if already logged in
+if(CM.DB.isLoggedIn()) window.location.href='/pages/dashboard.html';
+
+// Password toggle
+document.getElementById('pw-toggle').addEventListener('click',()=>{
+  const inp=document.getElementById('password');
+  inp.type=inp.type==='password'?'text':'password';
+});
+
+// Login form
+document.getElementById('login-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const pass=document.getElementById('password').value;
+  const alert=document.getElementById('alert');
+  alert.className='alert';
+  alert.style.display='none';
+
+  if(!email||!pass){
+    alert.textContent='يرجى ملء جميع الحقول · Please fill all fields';
+    alert.style.display='block';
+    return;
+  }
+
+  CM.UI.setLoading('submit-btn',true);
+  setTimeout(()=>{
+    const result=CM.DB.loginUser(email,pass);
+    CM.UI.setLoading('submit-btn',false);
+    if(result.ok){
+      CM.DB.startSession(result.user);
+      window.location.href='/pages/dashboard.html';
+    } else {
+      alert.textContent=result.error;
+      alert.style.display='block';
+      document.getElementById('email').classList.add('error');
+      document.getElementById('password').classList.add('error');
+    }
+  },600);
+});
+
+setL('en');
+</script>
+</body>
+</html>

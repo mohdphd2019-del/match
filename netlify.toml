@@ -1,32 +1,437 @@
-# ─────────────────────────────────────────
-# Care Match — Netlify Configuration
-# ─────────────────────────────────────────
+# Care Match — Installation & Deployment Guide
+## منصة كير ماتش — دليل التثبيت والنشر
 
-[build]
-  publish = "."
+---
 
-# Redirect all unknown routes to index.html (SPA support)
-[[redirects]]
-  from = "/*"
-  to   = "/index.html"
-  status = 200
+## 📋 Table of Contents
 
-# Security & performance headers
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options        = "DENY"
-    X-Content-Type-Options = "nosniff"
-    X-XSS-Protection       = "1; mode=block"
-    Referrer-Policy        = "strict-origin-when-cross-origin"
-    Cache-Control          = "public, max-age=3600"
+1. **Local Development** (on your computer)
+2. **Supabase Setup** (cloud database)
+3. **Deploy to Netlify** (live on the internet)
+4. **Custom Domain** (your own URL)
 
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+---
 
-[[headers]]
-  for = "*.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+## 🖥️ Part 1: Local Development
+
+### Prerequisites
+
+- **Browser:** Chrome, Firefox, Safari, or Edge (modern)
+- **Code Editor:** VS Code (free) - https://code.visualstudio.com
+- **GitHub Account** (free) - https://github.com/signup
+
+### Step 1.1: Download the Project
+
+**Option A: Download ZIP**
+```
+1. Download carematch_v3_enhanced.zip
+2. Extract to your computer
+3. Open folder in VS Code
+```
+
+**Option B: Use Git (if you know Git)**
+```bash
+git clone https://github.com/your-username/carematch.git
+cd carematch
+```
+
+### Step 1.2: Preview Locally
+
+Since this is a static website, you can open files directly:
+
+**Windows/Mac/Linux:**
+```
+1. Right-click on index.html
+2. Open with → Chrome (or your browser)
+3. Click "Get Started" → Register
+4. The app works without database initially
+```
+
+Or use Python's local server:
+```bash
+# In project folder
+python -m http.server 8000
+
+# Then open: http://localhost:8000
+```
+
+---
+
+## ☁️ Part 2: Supabase Setup (5 minutes)
+
+This is where your data will be stored (real database, not localStorage).
+
+### Step 2.1: Create Supabase Account
+
+```
+1. Go to https://supabase.com
+2. Click "Start your project"
+3. Sign up with:
+   - GitHub (easy) OR
+   - Email address
+4. Create organization: "Care Match"
+5. Create project:
+   - Name: carematch
+   - Database password: (choose strong password, save it!)
+   - Region: Closest to you (e.g., us-east-1 for US, eu-west-1 for Europe)
+   - Click "Create new project"
+   - ⏳ Wait ~2 minutes for initialization
+```
+
+### Step 2.2: Get Your Credentials
+
+Once project loads:
+
+```
+1. Left sidebar → Settings
+2. Click "API"
+3. Copy:
+   - Project URL (looks like: https://xxxxx.supabase.co)
+   - anon public key (looks like: eyJhbGciOiJIUzI1NiIs...)
+4. Save these in a text file (you'll need them soon)
+```
+
+### Step 2.3: Create Database Tables
+
+In Supabase dashboard:
+
+```
+1. Left sidebar → SQL Editor
+2. Click "+ New query"
+3. Copy ENTIRE SQL schema from DATABASE_SETUP.md file
+4. Paste into the editor
+5. Click "Run" button
+6. ✅ Wait for confirmation (green checkmark)
+```
+
+### Step 2.4: Create Storage Buckets
+
+In Supabase dashboard:
+
+```
+1. Left sidebar → Storage
+2. Click "+ New bucket"
+3. Create FIRST bucket:
+   - Name: avatars
+   - Public bucket: YES ✅
+   - Click "Create bucket"
+
+4. Click "+ New bucket" again
+5. Create SECOND bucket:
+   - Name: documents
+   - Public bucket: NO ❌
+   - Click "Create bucket"
+
+6. Click "+ New bucket" again
+7. Create THIRD bucket:
+   - Name: certificates
+   - Public bucket: NO ❌
+   - Click "Create bucket"
+```
+
+### Step 2.5: Update Config File
+
+In your project folder:
+
+```
+1. Open: assets/supabase-config.js
+2. Find lines 10-11:
+   const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI...';
+
+3. Replace with YOUR credentials from Step 2.2
+   (Keep the quotes)
+
+4. Save file (Ctrl+S or Cmd+S)
+```
+
+**Example:**
+```javascript
+// BEFORE:
+const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+
+// AFTER (with real values):
+const SUPABASE_URL = 'https://myproject123.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im...';
+```
+
+### Step 2.6: Update Login/Register Pages
+
+Follow the code examples in **MIGRATION_TO_SUPABASE.md**:
+
+```
+- pages/login.html → Replace login form handler
+- pages/register.html → Replace registration form handler
+- pages/profile.html → Add avatar upload to Supabase
+```
+
+(Detailed code snippets are in MIGRATION_TO_SUPABASE.md)
+
+---
+
+## 🚀 Part 3: Deploy to Netlify (Live)
+
+Your website will be live on the internet!
+
+### Step 3.1: Push Code to GitHub
+
+If you don't have Git, just upload manually to GitHub:
+
+```
+1. Go to https://github.com/new
+2. Create repository: "carematch"
+3. Click "Create repository"
+4. Drag & drop your carematch folder
+   OR upload files manually
+5. Commit and push
+```
+
+Or use Git commands:
+```bash
+cd carematch
+git init
+git add .
+git commit -m "Care Match initial commit"
+git remote add origin https://github.com/your-username/carematch.git
+git branch -M main
+git push -u origin main
+```
+
+### Step 3.2: Deploy on Netlify
+
+```
+1. Go to https://netlify.com
+2. Sign up (free) with GitHub
+3. Authorize Netlify to access GitHub
+4. Click "Add new site" → "Import an existing project"
+5. Select your carematch repository
+6. Click "Deploy site"
+7. ⏳ Wait ~1 minute
+8. ✅ Get a live URL like: https://your-site.netlify.app
+```
+
+### Step 3.3: Test Live Website
+
+```
+1. Open your Netlify URL in browser
+2. Click "Get Started"
+3. Register with:
+   - Name: Test User
+   - Email: test@example.com
+   - Password: TestPass123
+   - City: Riyadh
+   - Specialty: ICU
+4. ✅ Should see dashboard
+5. Go to profile
+6. Upload avatar image
+7. Save profile
+8. ✅ All data stored in Supabase!
+```
+
+---
+
+## 🌐 Part 4: Custom Domain (Optional)
+
+Make your website URL custom (e.g., carematch.sa instead of netlify.app)
+
+### Step 4.1: Buy Domain
+
+```
+1. Go to GoDaddy, Namecheap, or Domains.com
+2. Search for your domain (e.g., carematch.sa)
+3. Buy for 1 year (~$10-20)
+4. Keep the tab open, you'll need it
+```
+
+### Step 4.2: Connect to Netlify
+
+In Netlify dashboard:
+
+```
+1. Go to your site → Site settings
+2. Left sidebar → Domain management
+3. Click "Add custom domain"
+4. Enter your domain (e.g., carematch.sa)
+5. Click "Continue"
+6. Netlify gives you 4 nameservers (e.g., dns1.p01.nsone.net)
+7. Copy these nameservers
+```
+
+### Step 4.3: Update Domain Registrar
+
+In your domain registrar (GoDaddy, etc.):
+
+```
+1. Go to DNS settings
+2. Find "Nameservers"
+3. Replace all nameservers with Netlify's
+4. Save changes
+5. ⏳ Wait 24-48 hours for DNS propagation
+6. ✅ Visit https://carematch.sa → Your site!
+```
+
+**Netlify automatically enables HTTPS (secure lock icon)** ✅
+
+---
+
+## 🧪 Testing Checklist
+
+Before going live, test everything:
+
+### Register & Login
+- [ ] Register with email & password
+- [ ] Can't register with duplicate email
+- [ ] Password validation (6+ chars)
+- [ ] Login with correct credentials
+- [ ] Wrong password shows error
+- [ ] Redirect to dashboard after login
+
+### Profile
+- [ ] Upload avatar image
+- [ ] Avatar updates navbar
+- [ ] Remove avatar button works
+- [ ] Drag & drop avatar works
+- [ ] Profile fields save to database
+- [ ] Data persists after refresh
+
+### UI & Responsiveness
+- [ ] Works on desktop (1920px)
+- [ ] Works on tablet (768px)
+- [ ] Works on mobile (360px)
+- [ ] Bilingual (EN/AR) works
+- [ ] All buttons clickable
+- [ ] Forms validate properly
+
+### Database
+- [ ] Data appears in Supabase (check SQL Editor)
+- [ ] Avatar URLs in storage bucket
+- [ ] No console errors (F12 → Console tab)
+
+---
+
+## 🐛 Troubleshooting
+
+### Problem: "Supabase is not defined"
+```
+Solution: 
+1. Check that supabase-config.js is loaded
+2. Check browser console (F12)
+3. Make sure SUPABASE_URL is valid
+```
+
+### Problem: "Invalid API key"
+```
+Solution:
+1. Copy the ANON PUBLIC key (not secret)
+2. Not the service role secret key
+3. Make sure you copied the full key
+```
+
+### Problem: "CORS Error"
+```
+Solution:
+Supabase allows all origins by default. If you get CORS error:
+1. Go to Supabase → Project settings
+2. API → CORS settings
+3. Add your Netlify domain to allowed origins
+```
+
+### Problem: "Avatar upload fails"
+```
+Solution:
+1. Check that "avatars" bucket exists
+2. Make sure it's PUBLIC
+3. File size under 5MB
+4. Supported format: JPG, PNG, WEBP
+```
+
+### Problem: "Forgot password email not working"
+```
+Solution:
+1. Go to Supabase → Authentication → Email templates
+2. Make sure email provider is set up
+3. For production, enable SMTP in settings
+```
+
+---
+
+## 📚 File Structure
+
+```
+carematch/
+├── index.html              ← Home page (hero with doctor SVG)
+├── assets/
+│   ├── supabase-config.js ← Database config (UPDATE THIS!)
+│   ├── auth.js            ← Authentication logic
+│   ├── main.js            ← Frontend interactions
+│   ├── styles.css         ← All styling
+│   ├── logo.svg           ← CM logo
+│   └── doctor.svg         ← Doctor illustration in hero
+├── pages/
+│   ├── login.html         ← Login page (UPDATE THIS!)
+│   ├── register.html      ← Registration (UPDATE THIS!)
+│   ├── dashboard.html     ← User dashboard
+│   └── profile.html       ← Profile/CV builder
+├── DATABASE_SETUP.md      ← SQL schema to run in Supabase
+├── MIGRATION_TO_SUPABASE.md ← Code changes for database
+└── INSTALLATION.md        ← This file
+```
+
+---
+
+## 🆘 Need Help?
+
+### Documentation
+- **Supabase Docs:** https://supabase.com/docs
+- **Netlify Docs:** https://docs.netlify.com
+- **JavaScript:** https://developer.mozilla.org/en-US/docs/Web/JavaScript
+
+### Community
+- **Supabase Discord:** https://discord.supabase.com
+- **Netlify Community:** https://community.netlify.com
+
+### Email Support
+- Contact: support@carematch.health (once you set up domain)
+
+---
+
+## ✅ Success Criteria
+
+You'll know everything works when:
+
+1. ✅ Supabase project created with tables & buckets
+2. ✅ Website runs locally (index.html opens in browser)
+3. ✅ Can register new user
+4. ✅ User data appears in Supabase database
+5. ✅ Can login with registered account
+6. ✅ Avatar upload saves to Supabase storage
+7. ✅ Website deployed to Netlify
+8. ✅ Live URL works from phone & different devices
+9. ✅ Data persists across browser sessions
+10. ✅ (Optional) Custom domain points to live site
+
+---
+
+## 🎉 Congratulations!
+
+You now have a **production-grade healthcare recruitment platform** with:
+- ✅ Real database (PostgreSQL via Supabase)
+- ✅ User authentication (secure)
+- ✅ File storage (avatars, documents)
+- ✅ Live on the internet (Netlify)
+- ✅ Professional UI (responsive, bilingual)
+- ✅ Scalable architecture
+
+**Next Steps:**
+- Add job posting features
+- Implement AI matching algorithm
+- Enable email notifications
+- Launch marketing campaign
+- Expand to employers dashboard
+
+---
+
+**© 2025 Care Match Health Technologies · Riyadh, Saudi Arabia**
+
+Last updated: April 2025

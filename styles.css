@@ -1,0 +1,186 @@
+/* ═══════════════════════════════════════════════════
+   Care Match — Supabase Configuration
+   نظام قاعدة البيانات السحابية
+   ═══════════════════════════════════════════════════ */
+
+// ⚠️ STEP 1: Create Supabase Account
+// 1. Go to https://supabase.com → Sign up free
+// 2. Create new project (e.g., "carematch")
+// 3. Copy your URL and ANON KEY below
+
+const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+
+// Initialize Supabase client
+const { createClient } = supabase;
+const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Export for use
+window.SupabaseDB = {
+  client: supabaseClient,
+  
+  // ══ AUTH ══
+  async signup(email, password, userData) {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: userData // Store user metadata
+      }
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, user: data.user };
+  },
+
+  async login(email, password) {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, user: data.user, session: data.session };
+  },
+
+  async logout() {
+    const { error } = await supabaseClient.auth.signOut();
+    return !error;
+  },
+
+  async getCurrentUser() {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    return user;
+  },
+
+  async getSession() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    return session;
+  },
+
+  // ══ USERS TABLE ══
+  async createUserProfile(userId, profileData) {
+    const { data, error } = await supabaseClient
+      .from('users')
+      .insert([{
+        id: userId,
+        email: profileData.email,
+        name: profileData.name,
+        role: profileData.role || 'professional',
+        avatar_url: profileData.avatar_url || null,
+        specialty: profileData.specialty || '',
+        hospital: profileData.hospital || '',
+        phone: profileData.phone || '',
+        city: profileData.city || '',
+        schs: profileData.schs || '',
+        bio: profileData.bio || '',
+        created_at: new Date().toISOString()
+      }]);
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, data };
+  },
+
+  async getUserProfile(userId) {
+    const { data, error } = await supabaseClient
+      .from('users')
+      .select('*')
+      .eq('id', userId)
+      .single();
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, user: data };
+  },
+
+  async updateUserProfile(userId, updates) {
+    const { data, error } = await supabaseClient
+      .from('users')
+      .update(updates)
+      .eq('id', userId)
+      .select()
+      .single();
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, user: data };
+  },
+
+  // ══ AVATAR UPLOAD ══
+  async uploadAvatar(userId, file) {
+    const fileName = `${userId}-${Date.now()}`;
+    const { data, error } = await supabaseClient.storage
+      .from('avatars')
+      .upload(fileName, file, { upsert: true });
+    if (error) return { ok: false, error: error.message };
+    
+    // Get public URL
+    const { data: { publicUrl } } = supabaseClient.storage
+      .from('avatars')
+      .getPublicUrl(fileName);
+    
+    return { ok: true, url: publicUrl };
+  },
+
+  // ══ JOBS ══
+  async getJobs(filters = {}) {
+    let query = supabaseClient.from('jobs').select('*');
+    if (filters.specialty) query = query.eq('specialty', filters.specialty);
+    if (filters.city) query = query.eq('city', filters.city);
+    const { data, error } = await query.order('created_at', { ascending: false });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, jobs: data };
+  },
+
+  async getJobById(jobId) {
+    const { data, error } = await supabaseClient
+      .from('jobs')
+      .select('*')
+      .eq('id', jobId)
+      .single();
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, job: data };
+  },
+
+  // ══ MATCHES ══
+  async getMatches(userId) {
+    const { data, error } = await supabaseClient
+      .from('matches')
+      .select('*, jobs(*), users(*)')
+      .eq('professional_id', userId)
+      .order('match_score', { ascending: false });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, matches: data };
+  },
+
+  // ══ INTERVIEW REQUESTS ══
+  async getInterviewRequests(userId) {
+    const { data, error } = await supabaseClient
+      .from('interview_requests')
+      .select('*, employer:users!employer_id(*), professional:users!professional_id(*), job:jobs(*)')
+      .eq('professional_id', userId)
+      .order('created_at', { ascending: false });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, requests: data };
+  },
+
+  async createInterviewRequest(employerId, professionalId, jobId) {
+    const { data, error } = await supabaseClient
+      .from('interview_requests')
+      .insert([{
+        employer_id: employerId,
+        professional_id: professionalId,
+        job_id: jobId,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      }]);
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, data };
+  },
+
+  async respondToInterview(requestId, status) {
+    const { data, error } = await supabaseClient
+      .from('interview_requests')
+      .update({ status })
+      .eq('id', requestId)
+      .select()
+      .single();
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, data };
+  }
+};
+
+console.log('✅ Supabase configured. CM.SupabaseDB ready.');

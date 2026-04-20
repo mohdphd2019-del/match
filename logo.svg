@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" fill="none">
+  <!-- Soft gradient background blob -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#E1F5EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E1F5EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="skinGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FDDCB5"/>
+      <stop offset="100%" stop-color="#E8A870"/>
+    </radialGradient>
+    <radialGradient id="coatGrad" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#EFF8F4"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0F6E56" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowTeal">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <linearGradient id="stethGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DC98A"/>
+      <stop offset="100%" stop-color="#0F6E56"/>
+    </linearGradient>
+    <linearGradient id="scrubGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D9E75"/>
+      <stop offset="100%" stop-color="#0F6E56"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background glow -->
+  <ellipse cx="240" cy="340" rx="200" ry="200" fill="url(#bg)"/>
+  <ellipse cx="240" cy="320" rx="140" ry="160" fill="#E1F5EE" opacity="0.4"/>
+
+  <!-- === BODY / WHITE COAT === -->
+  <!-- Lab coat body -->
+  <path d="M95 320 C85 340 78 380 76 440 L404 440 C402 380 395 340 385 320 C360 295 310 282 280 278 L240 285 L200 278 C170 282 120 295 95 320Z" fill="url(#coatGrad)" filter="url(#softShadow)"/>
+
+  <!-- Coat left lapel -->
+  <path d="M200 278 L185 320 L220 310 L240 285Z" fill="#F5FAF8"/>
+  <!-- Coat right lapel -->
+  <path d="M280 278 L295 320 L260 310 L240 285Z" fill="#F5FAF8"/>
+
+  <!-- Coat seam center -->
+  <line x1="240" y1="300" x2="240" y2="440" stroke="#D4EDE5" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Left coat pocket -->
+  <rect x="110" y="355" width="52" height="38" rx="4" fill="#EEF8F4" stroke="#D4EDE5" stroke-width="1"/>
+  <rect x="118" y="349" width="36" height="12" rx="3" fill="#1D9E75" opacity="0.15"/>
+  <!-- Pen in pocket -->
+  <rect x="127" y="350" width="4" height="20" rx="2" fill="#1D9E75" opacity="0.6"/>
+  <rect x="134" y="350" width="4" height="15" rx="2" fill="#0F6E56" opacity="0.4"/>
+
+  <!-- Right coat pocket -->
+  <rect x="318" y="355" width="52" height="38" rx="4" fill="#EEF8F4" stroke="#D4EDE5" stroke-width="1"/>
+
+  <!-- === SCRUB underneath === -->
+  <path d="M205 280 C205 290 215 305 240 308 C265 305 275 290 275 280 L270 275 L240 282 L210 275Z" fill="url(#scrubGrad)"/>
+
+  <!-- Scrub collar V -->
+  <path d="M216 278 L240 302 L264 278" fill="none" stroke="#0F6E56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- === STETHOSCOPE === -->
+  <!-- Earpiece left -->
+  <circle cx="174" cy="265" r="7" fill="url(#stethGrad)"/>
+  <circle cx="174" cy="265" r="3.5" fill="#0F6E56"/>
+  <!-- Earpiece right -->
+  <circle cx="306" cy="265" r="7" fill="url(#stethGrad)"/>
+  <circle cx="306" cy="265" r="3.5" fill="#0F6E56"/>
+  <!-- Headband -->
+  <path d="M174 265 C174 232 240 218 306 265" fill="none" stroke="url(#stethGrad)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Stethoscope tube — left down then sweeping -->
+  <path d="M174 265 C170 290 158 315 155 345 C152 375 162 400 185 410 C205 418 225 412 238 402" fill="none" stroke="url(#stethGrad)" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Diaphragm / chest piece -->
+  <circle cx="244" cy="406" r="18" fill="url(#stethGrad)" filter="url(#glowTeal)" opacity="0.9"/>
+  <circle cx="244" cy="406" r="13" fill="#0F6E56"/>
+  <circle cx="244" cy="406" r="7"  fill="#9FE1CB"/>
+  <circle cx="244" cy="406" r="3"  fill="#E1F5EE"/>
+
+  <!-- === ARMS === -->
+  <!-- Left arm -->
+  <path d="M105 330 C90 345 80 375 82 415 C84 430 96 438 106 432 C118 426 122 410 120 388 C118 365 118 348 130 332Z" fill="url(#coatGrad)" stroke="#D4EDE5" stroke-width="1"/>
+  <!-- Left hand -->
+  <ellipse cx="95" cy="435" rx="14" ry="18" fill="url(#skinGrad)"/>
+  <!-- Fingers -->
+  <path d="M86 425 Q82 412 85 405 Q88 400 91 406 Q91 398 94 395 Q97 391 100 397 Q100 390 103 388 Q107 385 108 392 Q111 386 114 388 Q117 392 114 400" fill="url(#skinGrad)" stroke="#E8A870" stroke-width="0.5"/>
+
+  <!-- Right arm -->
+  <path d="M375 330 C390 345 400 375 398 415 C396 430 384 438 374 432 C362 426 358 410 360 388 C362 365 362 348 350 332Z" fill="url(#coatGrad)" stroke="#D4EDE5" stroke-width="1"/>
+  <!-- Right hand holding clipboard -->
+  <ellipse cx="385" cy="435" rx="14" ry="18" fill="url(#skinGrad)"/>
+
+  <!-- Clipboard -->
+  <rect x="358" y="390" width="58" height="72" rx="5" fill="#FAFFFE" stroke="#D4EDE5" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="370" y="383" width="34" height="10" rx="3" fill="#9FE1CB"/>
+  <!-- Clipboard lines -->
+  <line x1="366" y1="410" x2="408" y2="410" stroke="#D4EDE5" stroke-width="1.5"/>
+  <line x1="366" y1="422" x2="408" y2="422" stroke="#D4EDE5" stroke-width="1.5"/>
+  <line x1="366" y1="434" x2="395" y2="434" stroke="#D4EDE5" stroke-width="1.5"/>
+  <!-- Small check -->
+  <path d="M366 446 L370 450 L378 442" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- === NECK === -->
+  <path d="M218 228 C216 242 216 260 218 278 L240 282 L262 278 C264 260 264 242 262 228Z" fill="url(#skinGrad)"/>
+  <!-- Neck shadow -->
+  <path d="M222 268 C222 275 230 280 240 280 C250 280 258 275 258 268" fill="#D4956A" opacity="0.3"/>
+
+  <!-- === HEAD === -->
+  <!-- Head shape -->
+  <ellipse cx="240" cy="170" rx="78" ry="90" fill="url(#skinGrad)" filter="url(#softShadow)"/>
+
+  <!-- Hair — neat professional dark hair -->
+  <path d="M163 155 C162 115 175 78 200 62 C215 53 228 50 240 50 C252 50 265 53 280 62 C305 78 318 115 317 155 C315 130 305 108 290 95 C275 82 258 78 240 78 C222 78 205 82 190 95 C175 108 165 130 163 155Z" fill="#2C1810"/>
+  <!-- Hair top wave -->
+  <path d="M175 100 C185 85 205 76 225 74 C215 80 205 90 200 102Z" fill="#3D2418" opacity="0.6"/>
+  <path d="M265 100 C255 85 235 76 215 74 C225 80 235 90 240 102Z" fill="#3D2418" opacity="0.5"/>
+
+  <!-- Side hair -->
+  <path d="M163 155 C160 140 162 120 168 108 C172 115 170 135 168 155Z" fill="#2C1810"/>
+  <path d="M317 155 C320 140 318 120 312 108 C308 115 310 135 312 155Z" fill="#2C1810"/>
+
+  <!-- === FACE === -->
+  <!-- Ear left -->
+  <ellipse cx="163" cy="178" rx="12" ry="16" fill="#E8A870"/>
+  <path d="M168 170 C172 175 172 183 168 188" fill="none" stroke="#D4956A" stroke-width="1.5"/>
+
+  <!-- Ear right -->
+  <ellipse cx="317" cy="178" rx="12" ry="16" fill="#E8A870"/>
+  <path d="M312 170 C308 175 308 183 312 188" fill="none" stroke="#D4956A" stroke-width="1.5"/>
+
+  <!-- Eyebrows — strong, professional -->
+  <path d="M198 138 C205 133 215 132 222 134" fill="none" stroke="#2C1810" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M258 134 C265 132 275 133 282 138" fill="none" stroke="#2C1810" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Eyes — warm, confident -->
+  <!-- Eye left -->
+  <ellipse cx="210" cy="155" rx="16" ry="12" fill="#fff"/>
+  <ellipse cx="213" cy="156" rx="9" ry="9" fill="#3D2418"/>
+  <ellipse cx="214" cy="156" rx="6" ry="6" fill="#1a0d08"/>
+  <ellipse cx="217" cy="153" rx="2.5" ry="2.5" fill="#fff" opacity="0.85"/>
+
+  <!-- Eye right -->
+  <ellipse cx="270" cy="155" rx="16" ry="12" fill="#fff"/>
+  <ellipse cx="267" cy="156" rx="9" ry="9" fill="#3D2418"/>
+  <ellipse cx="268" cy="156" rx="6" ry="6" fill="#1a0d08"/>
+  <ellipse cx="271" cy="153" rx="2.5" ry="2.5" fill="#fff" opacity="0.85"/>
+
+  <!-- Upper eyelashes left -->
+  <path d="M194 148 C200 143 222 142 226 148" fill="none" stroke="#2C1810" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Upper eyelashes right -->
+  <path d="M254 148 C258 142 280 143 286 148" fill="none" stroke="#2C1810" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Nose -->
+  <path d="M235 168 C233 180 232 192 234 196 C236 200 244 200 246 196 C248 192 247 180 245 168" fill="#D4956A" opacity="0.4"/>
+  <path d="M230 196 C233 202 238 204 240 204 C242 204 247 202 250 196" fill="none" stroke="#D4956A" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Nostrils -->
+  <ellipse cx="233" cy="198" rx="4" ry="3" fill="#C4845A" opacity="0.5"/>
+  <ellipse cx="247" cy="198" rx="4" ry="3" fill="#C4845A" opacity="0.5"/>
+
+  <!-- Smile — warm, confident, friendly -->
+  <path d="M216 216 C222 226 234 231 240 231 C246 231 258 226 264 216" fill="none" stroke="#C4845A" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Teeth -->
+  <path d="M218 217 C224 225 233 229 240 229 C247 229 256 225 262 217 C255 222 246 225 240 225 C234 225 225 222 218 217Z" fill="#fff" opacity="0.8"/>
+
+  <!-- Cheek blush -->
+  <ellipse cx="195" cy="196" rx="16" ry="10" fill="#F4A574" opacity="0.2"/>
+  <ellipse cx="285" cy="196" rx="16" ry="10" fill="#F4A574" opacity="0.2"/>
+
+  <!-- Small beard / stubble -->
+  <path d="M218 216 C220 222 228 228 240 228 C252 228 260 222 262 216" fill="#8B6355" opacity="0.08"/>
+
+  <!-- === NAME BADGE === -->
+  <rect x="134" y="312" width="86" height="30" rx="6" fill="#1D9E75"/>
+  <rect x="135" y="313" width="84" height="28" rx="5" fill="#0F6E56"/>
+  <text x="177" y="325" font-family="Montserrat,Arial,sans-serif" font-size="7" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0.5">DR. AHMED AL-ZAHRA</text>
+  <text x="177" y="335" font-family="Tajawal,Arial,sans-serif" font-size="7" fill="#9FE1CB" text-anchor="middle">ICU Specialist</text>
+
+  <!-- === FLOATING STATS CARDS === -->
+  <!-- Card left -->
+  <g filter="url(#softShadow)">
+    <rect x="18" y="240" width="105" height="58" rx="12" fill="white"/>
+    <rect x="18" y="240" width="4" height="58" rx="2" fill="#1D9E75"/>
+    <text x="32" y="258" font-family="Montserrat,Arial,sans-serif" font-size="18" font-weight="800" fill="#1D9E75">50K+</text>
+    <text x="32" y="272" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#888780">Professionals</text>
+    <text x="32" y="284" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#888780">كادر صحي</text>
+  </g>
+
+  <!-- Card right -->
+  <g filter="url(#softShadow)">
+    <rect x="357" y="240" width="105" height="58" rx="12" fill="white"/>
+    <rect x="458" y="240" width="4" height="58" rx="2" fill="#1D9E75"/>
+    <text x="371" y="258" font-family="Montserrat,Arial,sans-serif" font-size="18" font-weight="800" fill="#1D9E75">20</text>
+    <text x="371" y="272" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#888780">Days to Hire</text>
+    <text x="371" y="284" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#888780">يوم للتوظيف</text>
+  </g>
+
+  <!-- Floating badge top right -->
+  <g filter="url(#softShadow)">
+    <rect x="350" y="100" width="110" height="42" rx="21" fill="#1D9E75"/>
+    <circle cx="376" cy="121" r="14" fill="#0F6E56"/>
+    <text x="376" y="126" font-family="Tajawal,Arial,sans-serif" font-size="14" fill="#9FE1CB" text-anchor="middle">✓</text>
+    <text x="420" y="117" font-family="Tajawal,Arial,sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">SCHS</text>
+    <text x="420" y="129" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#9FE1CB" text-anchor="middle">Verified</text>
+  </g>
+
+  <!-- Floating badge top left -->
+  <g filter="url(#softShadow)">
+    <rect x="20" y="100" width="110" height="42" rx="21" fill="white"/>
+    <circle cx="46" cy="121" r="14" fill="#E1F5EE"/>
+    <text x="46" y="126" font-family="Tajawal,Arial,sans-serif" font-size="14" fill="#1D9E75" text-anchor="middle">★</text>
+    <text x="90" y="117" font-family="Tajawal,Arial,sans-serif" font-size="9" font-weight="700" fill="#0F6E56" text-anchor="middle">Top Match</text>
+    <text x="90" y="129" font-family="Tajawal,Arial,sans-serif" font-size="9" fill="#888780" text-anchor="middle">96% fit</text>
+  </g>
+</svg>
